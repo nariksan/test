@@ -3,149 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Архив — EVGENII AI</title>
+<title>EVGENII AI — Селёдка под шубой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  :root{
-    --bg:#04050c; --cyan:#4de1ff; --purple:#8b5cf6;
-    --yellow:#ffc84d; --text:#e8ecff; --muted:#8f97b8;
-  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
   body{
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:#000; font-family:-apple-system,'SF Pro Display','Segoe UI',Roboto,sans-serif;
-    color:var(--text);
+    font-family:'Manrope',sans-serif;background:#04050a;color:#e5e7eb;
+    overflow-x:hidden;
   }
-  .phone{
-    width:414px; height:896px; overflow:hidden; position:relative;
-    border-radius:44px; border:1px solid #1c2140;
+  /* неоновые подсветки фона */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(120% 80% at 85% 0%, #1c1046 0%, transparent 52%),
-      radial-gradient(110% 80% at 0% 100%, #0a2a4a 0%, transparent 55%),
-      var(--bg);
-    display:flex; flex-direction:column; padding:14px 16px 16px; gap:8px;
+      radial-gradient(60% 40% at 85% 0%, rgba(168,85,247,.22), transparent 70%),
+      radial-gradient(55% 45% at 10% 100%, rgba(34,211,238,.14), transparent 70%),
+      radial-gradient(40% 30% at 50% 45%, rgba(244,114,182,.07), transparent 70%);
   }
-  @media (max-width:480px){ .phone{ width:100%; height:100dvh; border-radius:0; border:none; } }
-
-  header{ display:flex; justify-content:space-between; align-items:center; }
-  .brand{ font-weight:800; letter-spacing:1.5px; font-size:17px; display:flex; align-items:center; gap:7px; }
-  .ai{
-    font-size:10px; font-weight:700; padding:3px 8px; border-radius:8px; color:#fff;
-    background:linear-gradient(135deg,#22d3ee,#a855f7); box-shadow:0 0 14px rgba(139,92,246,.5);
+  .screen{
+    position:relative;z-index:1;max-width:414px;margin:0 auto;min-height:100dvh;
+    display:flex;flex-direction:column;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
   }
-  .greet{
-    font-size:11px; letter-spacing:2.5px; font-weight:700; text-align:right; line-height:1.5;
-    background:linear-gradient(90deg,#ff4d8d,#ffc84d); -webkit-background-clip:text; background-clip:text; color:transparent;
+  .card{
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.09);border-radius:18px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
 
-  .hero{
-    border:1px solid rgba(120,130,255,.28); border-radius:22px; padding:10px 16px; text-align:center;
-    background:linear-gradient(160deg, rgba(34,48,96,.45), rgba(96,36,140,.32));
+  /* ── Шапка ── */
+  header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+  .logo{font-family:'Unbounded';font-weight:800;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+  .ai-badge{
+    font-family:'Manrope';font-weight:800;font-size:9px;padding:3px 7px;border-radius:7px;
+    background:linear-gradient(120deg,#22d3ee,#a855f7,#f472b6);color:#fff;
   }
-  .hero .big{ font-size:22px; font-weight:800; letter-spacing:2px; display:flex; justify-content:center; align-items:center; gap:8px; }
-  .hero .tag{ font-size:12px; color:var(--muted); margin-top:2px; }
-  .hero .tag b{ color:var(--yellow); font-weight:600; }
+  .greet{text-align:right}
+  .greet small{
+    display:block;font-size:9px;letter-spacing:2.5px;font-weight:800;
+    background:linear-gradient(90deg,#f472b6,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .greet b{font-family:'Unbounded';font-weight:600;font-size:13px;color:#67e8f9}
 
-  .label{ font-size:10px; letter-spacing:3px; color:#aeb6d8; display:flex; align-items:center; gap:6px; }
-  .label::before{ content:''; width:3px; height:14px; border-radius:2px; background:linear-gradient(#22d3ee,#a855f7); }
+  /* ── Герой с печатающейся строкой ── */
+  .hero{text-align:center;padding:14px 12px 16px}
+  .hero h1{font-family:'Unbounded';font-size:25px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:8px}
+  .type{margin-top:8px;font-size:14px;color:#9ca3af;min-height:20px}
+  .type .hl{color:#fbbf24;font-weight:800}
+  .cursor{display:inline-block;width:2px;height:1.05em;background:#67e8f9;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
 
-  .archive{
-    flex:1; min-height:0; border:1px solid rgba(77,225,255,.5); border-radius:26px; padding:12px;
-    background:rgba(8,12,28,.55); box-shadow:0 0 34px rgba(77,225,255,.10), inset 0 0 40px rgba(77,225,255,.04);
-    display:flex; flex-direction:column; gap:8px; overflow:hidden;
+  /* ── Пилюля лицензии ── */
+  .license{
+    align-self:center;display:flex;align-items:center;gap:6px;text-decoration:none;
+    padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.04);color:#9ca3af;font-size:12px;font-weight:700;
   }
 
-  .track{
-    display:flex; flex-direction:column; gap:3px; padding:8px 10px;
-    border-radius:12px; background:rgba(20,25,50,.6); border:1px solid rgba(120,130,255,.15);
-    text-decoration:none; color:inherit; transition:all .2s;
-  }
-  .track:hover{ background:rgba(40,50,90,.7); border-color:rgba(77,225,255,.4); }
-  .track-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .track-name{ font-size:13px; font-weight:700; color:#bfefff; }
-  .track-date{ font-size:9px; color:var(--muted); letter-spacing:.5px; white-space:nowrap; }
-  .track-desc{ font-size:10px; color:#9aa3c4; line-height:1.3; }
-  .track-arrow{ color:var(--cyan); font-size:11px; }
+  /* ── Метка секции ── */
+  .section-label{display:flex;align-items:center;gap:8px;padding:0 4px}
+  .section-label .bar{width:3px;height:14px;border-radius:2px;background:linear-gradient(#22d3ee,#a855f7)}
+  .section-label span{font-size:11px;letter-spacing:3px;font-weight:800;color:#9ca3af}
 
-  .scroll{ flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:7px; padding-right:4px; }
-  .scroll::-webkit-scrollbar{ width:3px; }
-  .scroll::-webkit-scrollbar-thumb{ background:var(--cyan); border-radius:2px; }
+  /* ── Карточка релиза ── */
+  .release{padding:16px 14px 14px}
+  .cover-wrap{position:relative;width:172px;margin:0 auto}
+  .cover{
+    width:172px;height:172px;border-radius:16px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 8%,#2b3242 0%,#171b26 48%,#0a0c12 100%);
+    box-shadow:0 12px 30px rgba(0,0,0,.65), inset 0 0 45px rgba(0,0,0,.55);
+  }
+  .cover::after{ /* туман */
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(70% 45% at 50% 95%,rgba(226,232,240,.16),transparent 70%);
+  }
+  .cover .e-main{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);font-size:62px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.8))}
+  .cover .e-fish{position:absolute;bottom:16px;right:18px;font-size:34px;transform:rotate(12deg);filter:drop-shadow(0 5px 10px rgba(0,0,0,.7))}
+  .cover .e-chain{position:absolute;top:12px;right:14px;font-size:24px;opacity:.85}
+  .cover .e-eye{position:absolute;top:20px;left:16px;font-size:20px;opacity:.8;animation:blink 3s infinite}
+  .badge{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:linear-gradient(120deg,#fbbf24,#f59e0b);color:#1a1206;
+    font-weight:800;font-size:10px;letter-spacing:2px;padding:6px 14px;border-radius:10px;
+    box-shadow:0 6px 18px rgba(245,158,11,.35);animation:pulse 2.2s infinite;
+  }
+  .tag{margin-top:12px;display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:3px;font-weight:800;color:#67e8f9}
+  .tag .dot{width:5px;height:5px;border-radius:50%;background:#f472b6}
+  .title{
+    font-family:'Unbounded';font-weight:800;font-size:21px;text-align:center;margin-top:8px;
+    background:linear-gradient(90deg,#67e8f9,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .meta{text-align:center;color:#9ca3af;font-size:13px;font-weight:700;letter-spacing:1px;margin-top:4px}
+  .play{
+    margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:14px;border:none;border-radius:14px;text-decoration:none;
+    background:linear-gradient(90deg,#22d3ee,#818cf8,#c084fc);color:#071018;
+    font-family:'Unbounded';font-weight:800;font-size:12.5px;letter-spacing:1px;
+    box-shadow:0 8px 24px rgba(99,102,241,.35);animation:beat 1.6s infinite;
+  }
+  .play .tri{width:0;height:0;border-left:11px solid #071018;border-top:7px solid transparent;border-bottom:7px solid transparent}
+
+  /* ── Нарезка текста ── */
+  .lyrics{padding:12px 14px}
+  .lyrics h3{font-size:10px;letter-spacing:3px;font-weight:800;color:#9ca3af;margin-bottom:7px}
+  .lyrics p{font-size:13.5px;line-height:1.5;color:#d1d5db;margin:4px 0}
+  .lyrics .cyan{color:#67e8f9;font-weight:800}
+  .lyrics .red{color:#fb7185;font-weight:800}
+  .lyrics .pink{color:#f472b6;font-weight:800}
+  .lyrics .yellow{color:#fbbf24;font-weight:800}
+  .lyrics .final{font-family:'Unbounded';font-size:15px;color:#e5e7eb;margin-top:7px}
+
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+  @keyframes beat{0%,100%{box-shadow:0 8px 24px rgba(99,102,241,.35)}50%{box-shadow:0 8px 34px rgba(34,211,238,.55)}}
 </style>
 </head>
 <body>
-<div class="phone">
+<div class="screen">
 
-  <header>
-    <div class="brand">EVGENII <span class="ai">AI</span></div>
-    <div class="greet" id="greet">ДОБРОЙ НОЧИ<br>EVGENII</div>
+  <!-- Шапка -->
+  <header class="card">
+    <div class="logo">EVGENII <span class="ai-badge">AI</span></div>
+    <div class="greet">
+      <small id="greet">ДОБРОЙ НОЧИ</small>
+      <b>EVGENII</b>
+    </div>
   </header>
 
-  <div class="hero">
-    <div class="big">EVGENII <span class="ai">AI</span></div>
-    <div class="tag">Слушай то, чего <b>ещё не было</b></div>
-  </div>
+  <!-- Герой -->
+  <section class="hero card">
+    <h1>EVGENII <span class="ai-badge">AI</span></h1>
+    <p class="type"><span id="typed"></span><span class="cursor"></span></p>
+  </section>
 
-  <div class="label">🔒 АРХИВ · НЕ ОПУБЛИКОВАНО</div>
+  <a class="license" href="#">📜 Лицензионное соглашение</a>
 
-  <div class="archive">
-    <div class="scroll">
+  <div class="section-label"><i class="bar"></i><span>✨ НОВЫЙ РЕЛИЗ</span></div>
 
-      <a class="track" href="https://suno.com/s/mn8SbZLK8GDt6Scl" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Свиньи</div>
-          <div class="track-date">11.09.2026</div>
-        </div>
-        <div class="track-desc">Сатира на общество потребления. Грязный бас, циничный вокал.</div>
-      </a>
-
-      <a class="track" href="https://suno.com/s/X06ux1fAcCSSXPB7" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Я стена</div>
-          <div class="track-date">28.09.2026</div>
-        </div>
-        <div class="track-desc">Изоляция и внутренний монолог. Холодный синт, шёпот.</div>
-      </a>
-
-      <a class="track" href="https://suno.com/s/IWP2ifgckTUxg1kF" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Просто вода</div>
-          <div class="track-date">07.10.2026</div>
-        </div>
-        <div class="track-desc">Минимализм и чистота. Амбиент, текучие текстуры.</div>
-      </a>
-
-      <a class="track" href="https://suno.com/s/TcpLNUTQq3p9VIDk" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Полночный укус</div>
-          <div class="track-date">20.10.2026</div>
-        </div>
-        <div class="track-desc">Тёмная ночь, вампирская эстетика. Агрессивный дроп.</div>
-      </a>
-
-      <a class="track" href="https://suno.com/s/iUE6Q8JMp0eiaNql" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Запретный плод</div>
-          <div class="track-date">03.12.2026</div>
-        </div>
-        <div class="track-desc">Искушение и риск. Тяжёлый бас, провокационный текст.</div>
-      </a>
-
-      <a class="track" href="https://suno.com/s/2CU5blb5ZZSkls9w" target="_blank">
-        <div class="track-top">
-          <div class="track-name">Глубокая роль</div>
-          <div class="track-date">07.12.2026</div>
-        </div>
-        <div class="track-desc">Погружение в персонажа. Драматичный нарратив, театральный вокал.</div>
-      </a>
-
+  <!-- Карточка релиза -->
+  <section class="release card">
+    <div class="cover-wrap">
+      <!-- Чтобы вставить свою обложку, замени содержимое .cover на:
+           <img src="ССЫЛКА_НА_ОБЛОЖКУ" style="width:100%;height:100%;object-fit:cover"> -->
+      <div class="cover">
+        <span class="e-main">🥗</span>
+        <span class="e-fish">🐟</span>
+        <span class="e-chain">⛓️</span>
+        <span class="e-eye">👁️</span>
+      </div>
+      <div class="badge">NEW RELEASE</div>
     </div>
-  </div>
+
+    <div class="tag"><i class="dot"></i>★&nbsp; ПРЕМЬЕРА</div>
+    <h2 class="title">Селёдка под шубой</h2>
+    <p class="meta">EVGENII AI · 2:42</p>
+
+    <a class="play" href="https://suno.com/s/oOhmsblcDbnrsojA" target="_blank" rel="noopener">
+      <i class="tri"></i> СЛУШАТЬ СЕЙЧАС
+    </a>
+  </section>
+
+  <!-- Нарезка текста -->
+  <section class="lyrics card">
+    <h3>🎤 ИЗ ТЕКСТА</h3>
+    <p><span class="pink">Она смотрит на тебя. Она смотрит на тебя!</span></p>
+    <p><span class="red">Свёкла течёт, как густая, чёрная кровь!</span></p>
+    <p>Дед Мороз не придёт. <span class="cyan">Он уже здесь.</span></p>
+    <p class="final">«Доедай.» <span class="yellow">🔪</span></p>
+  </section>
 
 </div>
 
 <script>
-  const h = new Date().getHours();
-  const g = h>=5&&h<11 ? 'ДОБРОЕ УТРО' : h>=11&&h<17 ? 'ДОБРЫЙ ДЕНЬ' : h>=17&&h<23 ? 'ДОБРЫЙ ВЕЧЕР' : 'ДОБРОЙ НОЧИ';
-  document.getElementById('greet').innerHTML = g + '<br>EVGENII';
+  // Приветствие по времени суток
+  (function(){
+    var h = new Date().getHours(), g = 'ДОБРОЙ НОЧИ';
+    if (h >= 6 && h < 12)  g = 'ДОБРОЕ УТРО';
+    if (h >= 12 && h < 18) g = 'ДОБРЫЙ ДЕНЬ';
+    if (h >= 18 && h < 23) g = 'ДОБРЫЙ ВЕЧЕР';
+    document.getElementById('greet').textContent = g;
+  })();
+
+  // Эффект печатной машинки: сегменты [текст, css-класс]
+  (function(){
+    var segs = [
+      ['Сегодня премьера — ', ''],
+      ['не пропусти ↓', 'hl']
+    ];
+    var out = document.getElementById('typed');
+    var s = 0, i = 0;
+    function tick(){
+      if (s >= segs.length) return;
+      var span = out.children[s] || out.appendChild(document.createElement('span'));
+      if (segs[s][1]) span.className = segs[s][1];
+      span.textContent += segs[s][0][i++];
+      if (i >= segs[s][0].length){ s++; i = 0; }
+      setTimeout(tick, 45);
+    }
+    tick();
+  })();
 </script>
 </body>
 </html>
