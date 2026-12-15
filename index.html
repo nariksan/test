@@ -10,7 +10,6 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:'Manrope',sans-serif;background:#04050a;color:#e5e7eb;overflow:hidden}
 
-  /* ── тот же неоновый фон ── */
   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
       radial-gradient(60% 40% at 85% 0%,rgba(168,85,247,.22),transparent 70%),
@@ -26,7 +25,6 @@
     border:1px solid rgba(255,255,255,.09);border-radius:18px;
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 
-  /* ── шапка ── */
   header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;flex-shrink:0}
   .logo{font-family:'Unbounded';font-weight:800;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
   .ai-badge{font-weight:800;font-size:9px;padding:3px 7px;border-radius:7px;
@@ -38,61 +36,54 @@
   .section-label .bar{width:3px;height:14px;border-radius:2px;background:linear-gradient(#22d3ee,#a855f7)}
   .section-label span{font-size:11px;letter-spacing:3px;font-weight:800;color:#9ca3af}
 
-  /* ── доска с черновиками ── */
   .board{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:18px}
-
-  /* водяной знак */
   .watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);
     font-size:190px;opacity:.07;pointer-events:none;user-select:none}
 
-  /* статус-пилюля */
   .status{position:absolute;top:10px;left:12px;z-index:5;display:flex;align-items:center;gap:7px;
     font-size:10px;font-weight:800;letter-spacing:1.5px;color:#67e8f9;
     border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:5px 12px;
     background:rgba(34,211,238,.07)}
   .status .cur{display:inline-block;width:2px;height:11px;background:#67e8f9;animation:blink 1s steps(2) infinite}
 
-  /* штамп */
   .stamp{position:absolute;bottom:12px;right:14px;z-index:5;font-family:'Unbounded';font-weight:800;
     font-size:11px;letter-spacing:2px;color:rgba(251,113,133,.75);border:2px solid rgba(251,113,133,.5);
     border-radius:8px;padding:5px 10px;transform:rotate(-10deg);text-shadow:0 0 12px rgba(251,113,133,.4)}
 
-  /* ── разбросанные строки ── */
   .note{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));
-    max-width:78%;text-align:center;line-height:1.3;animation:float var(--d,6s) ease-in-out var(--dl,0s) infinite}
+    max-width:82%;text-align:center;line-height:1.25;animation:float var(--d,6s) ease-in-out var(--dl,0s) infinite}
   .glow{text-shadow:0 0 14px currentColor}
 
-  .hero{font-family:'Unbounded';font-weight:800;font-size:21px;
+  .hero{font-family:'Unbounded';font-weight:800;font-size:19px;
     background:linear-gradient(90deg,#67e8f9,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 16px rgba(129,140,248,.35))}
-  .cyan{color:#67e8f9;font-weight:800;font-size:14px}
-  .pink{color:#f472b6;font-weight:800;font-size:14px}
-  .red{color:#fb7185;font-weight:800;font-size:14px}
-  .purple{color:#c084fc;font-weight:700;font-size:12px}
-  .white{color:#e5e7eb;font-weight:700;font-size:15px}
-  .big{font-size:16px;font-weight:800;background:linear-gradient(90deg,#e5e7eb,#c084fc);
+  .cyan{color:#67e8f9;font-weight:800;font-size:13px}
+  .pink{color:#f472b6;font-weight:800;font-size:13px}
+  .red{color:#fb7185;font-weight:800;font-size:13px}
+  .purple{color:#c084fc;font-weight:700;font-size:11.5px}
+  .white{color:#e5e7eb;font-weight:700;font-size:13.5px}
+  .big{font-size:13.5px;font-weight:800;background:linear-gradient(90deg,#e5e7eb,#c084fc);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .yellow{font-family:'Unbounded';font-weight:800;font-size:19px;color:#fbbf24;text-shadow:0 0 16px rgba(251,191,36,.45)}
+  .yellow{font-family:'Unbounded';font-weight:800;font-size:17px;color:#fbbf24;text-shadow:0 0 16px rgba(251,191,36,.45)}
 
-  .hand{font-family:'Caveat';font-weight:600;font-size:18px}
+  .hand{font-family:'Caveat';font-weight:600;font-size:16px}
   .hand.h-cyan{color:#67e8f9}.hand.h-white{color:#cbd5e1}.hand.h-pink{color:#f472b6}
 
-  .dim{color:#6b7280;font-size:11px;font-weight:700;position:relative}
+  .dim{color:#6b7280;font-size:10.5px;font-weight:700;position:relative}
   .dim::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:1.5px;
     background:linear-gradient(90deg,#fb7185,#ef4444);box-shadow:0 0 6px rgba(251,113,133,.5)}
-  .mono{font-family:ui-monospace,monospace;font-size:9px;color:#4b5563;letter-spacing:.5px}
+  .mono{font-family:ui-monospace,monospace;font-size:8.5px;color:#4b5563;letter-spacing:.5px}
 
   .cursor{display:inline-block;width:2px;height:1em;background:#fbbf24;margin-left:3px;
     vertical-align:-2px;animation:blink 1s steps(2) infinite}
 
   @keyframes blink{50%{opacity:0}}
   @keyframes float{0%,100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(0)}
-    50%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-6px)}}
+    50%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-5px)}}
 
-  /* маленькие экраны (SE и т.п.) */
   @media (max-height:750px){
-    .hero{font-size:18px}.big{font-size:14px}.yellow{font-size:17px}
-    .cyan,.pink,.red{font-size:12.5px}.hand{font-size:16px}
+    .hero{font-size:17px}.big{font-size:12.5px}.yellow{font-size:15.5px}
+    .cyan,.pink,.red{font-size:11.5px}.hand{font-size:14.5px}.white{font-size:12.5px}
   }
 </style>
 </head>
@@ -112,25 +103,38 @@
     <div class="status">ПИШЕМ 2-Й КУПЛЕТ<span class="cur"></span></div>
 
     <!-- готовые хуки -->
-    <div class="note hero"  style="left:52%;top:9%;--r:-3deg;--d:7s">Селёдка ПОД ШУБОЙ!</div>
-    <div class="note white glow" style="left:76%;top:19%;--r:3deg;--d:6s;--dl:.5s">Слои, как в могиле!</div>
-    <div class="note hand h-cyan" style="left:22%;top:25%;--r:-7deg;--d:8s">Она смотрит на тебя…</div>
-    <div class="note pink glow" style="left:50%;top:34%;--r:2deg;--d:6.5s;--dl:1s">Свёкла течёт, как чёрная кровь!</div>
-    <div class="note hand h-pink" style="left:15%;top:42%;--r:-4deg;--d:7s;--dl:.3s">ха-ха-ха…</div>
-    <div class="note cyan glow" style="left:68%;top:50%;--r:-2deg;--d:6s;--dl:1.2s">Дед Мороз не придёт. Он уже здесь.</div>
+    <div class="note hero"  style="left:52%;top:8%;--r:-3deg;--d:7s">Селёдка ПОД ШУБОЙ!</div>
+    <div class="note white glow" style="left:78%;top:17%;--r:3deg;--d:6s;--dl:.5s">Слои, как в могиле!</div>
+    <div class="note hand h-cyan" style="left:22%;top:23%;--r:-7deg;--d:8s">Она смотрит на тебя…</div>
+    <div class="note pink glow" style="left:50%;top:31%;--r:2deg;--d:6.5s;--dl:1s">Свёкла течёт, как чёрная кровь!</div>
+    <div class="note hand h-pink" style="left:15%;top:39%;--r:-4deg;--d:7s;--dl:.3s">ха-ха-ха…</div>
+    <div class="note cyan glow" style="left:70%;top:47%;--r:-2deg;--d:6s;--dl:1.2s">Дед Мороз не придёт. Он уже здесь.</div>
+
+    <!-- НОВОЕ: ещё хуки -->
+    <div class="note purple" style="left:28%;top:52%;--r:4deg;--d:7s;--dl:.6s">Майонезный салад — мы его любили!</div>
+    <div class="note white" style="left:82%;top:60%;--r:-3deg;--d:6.5s;--dl:.8s">Ешь меня, брат, снова и снова</div>
 
     <!-- черновики -->
-    <div class="note dim"   style="left:26%;top:14%;--r:-2deg;--d:9s">салат стоит в холодильнике</div>
-    <div class="note dim"   style="left:20%;top:57%;--r:3deg;--d:8s;--dl:.7s">оливье воняет</div>
-    <div class="note mono"  style="left:82%;top:30%;--r:0deg;--d:10s">[phonk bass fades in]</div>
-    <div class="note mono"  style="left:86%;top:74%;--r:2deg;--d:9s;--dl:.4s">[chainsaw]</div>
+    <div class="note dim"   style="left:26%;top:13%;--r:-2deg;--d:9s">салат стоит в холодильнике</div>
+    <div class="note dim"   style="left:20%;top:62%;--r:3deg;--d:8s;--dl:.7s">оливье воняет</div>
+    <!-- НОВОЕ: ещё черновики -->
+    <div class="note dim"   style="left:60%;top:70%;--r:-2deg;--d:8.5s;--dl:.4s">свёкла красная как кровь</div>
+    <div class="note dim"   style="left:12%;top:70%;--r:2deg;--d:9s;--dl:.9s">он дышит, он ждёт</div>
+    <div class="note mono"  style="left:85%;top:28%;--r:0deg;--d:10s">[phonk bass fades in]</div>
+    <div class="note mono"  style="left:88%;top:72%;--r:2deg;--d:9s;--dl:.4s">[chainsaw]</div>
+    <div class="note mono"  style="left:10%;top:18%;--r:-1deg;--d:10s;--dl:.3s">[creepy music box]</div>
 
     <!-- от руки / заметки -->
     <div class="note hand h-white" style="left:32%;top:66%;--r:3deg;--d:7.5s">В холодец смотрю — а оттуда смотрят предки</div>
     <div class="note purple" style="left:72%;top:82%;--r:-3deg;--d:6.5s;--dl:.9s">икра лопается, как мины</div>
     <div class="note big"    style="left:46%;top:88%;--r:-1deg;--d:8s;--dl:.2s">Мы празднуем жизнь, но мы уже не живы</div>
     <div class="note hand h-pink" style="left:18%;top:80%;--r:5deg;--d:7s">дописать бридж?!</div>
-    <div class="note yellow" style="left:80%;top:93%;--r:-2deg;--d:5.5s">Доедай<span class="cursor"></span></div>
+    <!-- НОВОЕ: ещё заметки -->
+    <div class="note hand h-cyan" style="left:55%;top:78%;--r:-4deg;--d:7.5s;--dl:.5s">почему мы едим это год за годом?</div>
+    <div class="note hand h-white" style="left:8%;top:50%;--r:6deg;--d:7s;--dl:1.1s">запах цитруса перебивает тлен…</div>
+    <div class="note hand h-pink" style="left:88%;top:88%;--r:-5deg;--d:6s;--dl:.7s">остановись.</div>
+
+    <div class="note yellow" style="left:80%;top:94%;--r:-2deg;--d:5.5s">Доедай<span class="cursor"></span></div>
 
     <div class="stamp">DRAFT v3</div>
   </section>
