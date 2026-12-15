@@ -38,18 +38,18 @@
 
   /* ── Блок текста ── */
   .verse{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;
-    padding:20px 22px;position:relative;overflow:hidden}
+    padding:18px 22px;position:relative;overflow:hidden}
 
-  .verse-label{font-size:10px;letter-spacing:3px;font-weight:800;color:#67e8f9;margin-bottom:18px;
+  .verse-label{font-size:10px;letter-spacing:3px;font-weight:800;color:#67e8f9;margin-bottom:14px;
     display:flex;align-items:center;gap:8px}
   .verse-label .dot{width:5px;height:5px;border-radius:50%;background:#f472b6;box-shadow:0 0 8px #f472b6}
 
-  .line{font-size:16px;line-height:1.55;font-weight:700;margin:6px 0;
+  .line{font-size:15px;line-height:1.5;font-weight:700;margin:5px 0;
     opacity:0;transform:translateY(10px);animation:rise .5s ease forwards;
     animation-delay:var(--d,.1s)}
 
   .line:nth-child(2){color:#cbd5e1}
-  .line:nth-child(3){color:#fbbf24;font-weight:800;font-size:17px;
+  .line:nth-child(3){color:#fbbf24;font-weight:800;font-size:16px;
     text-shadow:0 0 16px rgba(251,191,36,.35)}
   .line:nth-child(4){color:#cbd5e1}
   .line:nth-child(5){color:#67e8f9;font-weight:800;
@@ -61,6 +61,26 @@
     background:linear-gradient(to bottom,transparent,#a855f7 30%,#22d3ee 70%,transparent);
     opacity:.4}
   .verse .lines{padding-left:16px}
+
+  /* ── Разделитель ── */
+  .divider{height:1px;background:linear-gradient(90deg,transparent,#a855f7,#22d3ee,#f472b6,transparent);
+    margin:0 20px;opacity:.6;flex-shrink:0}
+
+  /* ── Блок "что получится" ── */
+  .vision{padding:14px 22px 16px;flex-shrink:0}
+  .vision-label{font-size:9px;letter-spacing:2.5px;font-weight:800;color:#fbbf24;margin-bottom:10px;
+    display:flex;align-items:center;gap:6px}
+  .vision-label::before{content:"🎯";font-size:11px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:9px;font-weight:700;letter-spacing:.5px;padding:4px 9px;border-radius:6px;
+    background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:#c084fc}
+  .tag.cyan{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.3);color:#67e8f9}
+  .tag.pink{background:rgba(244,114,182,.12);border-color:rgba(244,114,182,.3);color:#f472b6}
+  .tag.yellow{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);color:#fbbf24}
+
+  .desc{font-size:12px;line-height:1.5;color:#9ca3af;font-weight:500}
+  .desc b{color:#e5e7eb;font-weight:700}
 
   @keyframes rise{to{opacity:1;transform:translateY(0)}}
   @keyframes blink{50%{opacity:0}}
@@ -84,6 +104,25 @@
       <div class="line" style="--d:.6s">Кубики варёнки, колбасы и яиц</div>
       <div class="line" style="--d:.85s">Он дышит. Он ждёт. Когда ты откроешь дверцу</div>
       <div class="line" style="--d:1.1s">Он знает, что ты не вынесешь эту меру</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="vision card">
+    <div class="vision-label">ЧТО ПОЛУЧИТСЯ</div>
+    <div class="tags">
+      <span class="tag">Dark Comedy</span>
+      <span class="tag cyan">Phonk Bass</span>
+      <span class="tag pink">Horror Atmosphere</span>
+      <span class="tag yellow">90 BPM</span>
+      <span class="tag">Sarcastic Vocals</span>
+      <span class="tag cyan">Cinematic</span>
+      <span class="tag pink">Distorted 808</span>
+      <span class="tag">Vinyl Crackle</span>
+    </div>
+    <div class="desc">
+      <b>Медленный фонк</b> с тяжёлым басом и жуткой атмосферой. <b>Саркастичный мужской вокал</b> читает про новогодние салаты как про хоррор. Звук <b>бензопилы, сердцебиение, музыкальная шкатулка</b> — всё это на фоне потрескивания винила. <b>Ирония + театр</b> = тёмный юмор.
     </div>
   </section>
 
