@@ -105,32 +105,47 @@
     50%{ transform:translateX(-50%) scale(1.05); }
   }
 
-  /* ── Подпись-типограф (как в герое на скрине) ─── */
+  /* ── ▼ КРУПНАЯ ПОДПИСЬ-МАНИФЕСТ ▼ ─────────────── */
   .tagline{
-    color:#9aa3b2;
-    font-size:15px;
-    letter-spacing:.3px;
-    line-height:1.5;
-    max-width:92%;
-    margin:0 auto 16px;
-    animation:fade .8s ease .2s both;
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(20px, 5.5vw, 26px);
+    letter-spacing:1px;
+    line-height:1.3;
+    margin:0 auto 20px;
+    padding:0 6px;
+    /* Градиент белый → циан → фиолет */
+    background:linear-gradient(90deg, #ffffff 0%, var(--cyan) 50%, var(--purple) 100%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    /* Мощное неоновое свечение */
+    filter:drop-shadow(0 0 14px rgba(0,229,255,.55))
+           drop-shadow(0 0 30px rgba(157,75,255,.35));
+    animation:fade .8s ease .2s both, glow-pulse 2.4s ease-in-out infinite;
   }
   .tagline .accent{
-    color:var(--cyan);
-    font-weight:600;
-    text-shadow:0 0 12px rgba(0,229,255,.55);
+    font-weight:800;
+    background:linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,46,166,.7));
   }
   .tagline .caret{
     display:inline-block;
-    width:2px; height:1.05em;
+    width:3px; height:1.1em;
     background:var(--cyan);
-    margin-left:3px;
-    vertical-align:-2px;
-    box-shadow:0 0 8px rgba(0,229,255,.7);
+    margin-left:4px;
+    vertical-align:-3px;
+    border-radius:2px;
+    box-shadow:0 0 12px var(--cyan), 0 0 24px rgba(0,229,255,.6);
     animation:blink-caret 1s steps(1) infinite;
   }
   @keyframes blink-caret{ 50%{ opacity:0; } }
+  @keyframes glow-pulse{
+    0%,100%{ filter:drop-shadow(0 0 14px rgba(0,229,255,.55)) drop-shadow(0 0 30px rgba(157,75,255,.35)); }
+    50%{ filter:drop-shadow(0 0 22px rgba(0,229,255,.85)) drop-shadow(0 0 45px rgba(157,75,255,.55)); }
+  }
   @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  /* ── ▲ КРУПНАЯ ПОДПИСЬ-МАНИФЕСТ ▲ ─────────────── */
 
   /* ── Тег ПРЕМЬЕРА ─────────────────────────────── */
   .premiere{
@@ -206,11 +221,11 @@
       <span class="badge">NEW RELEASE</span>
     </div>
 
-    <!-- ▼ НОВАЯ СТРОКА-ПОДПИСЬ ▼ -->
+    <!-- ▼ КРУПНАЯ ПОДПИСЬ-МАНИФЕСТ ▼ -->
     <p class="tagline">
       Вот и готов этот <span class="accent">безумный трек</span><span class="caret"></span>
     </p>
-    <!-- ▲ НОВАЯ СТРОКА-ПОДПИСЬ ▲ -->
+    <!-- ▲ КРУПНАЯ ПОДПИСЬ-МАНИФЕСТ ▲ -->
 
     <div class="premiere"><span class="dot"></span>★&nbsp; ПРЕМЬЕРА</div>
 
