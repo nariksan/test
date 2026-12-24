@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -36,46 +36,28 @@
 
   .release{ width:min(100%, 420px); }
 
-  /* ── Заголовок секции ─────────────────────────── */
-  .section-head{
-    display:flex; align-items:center; gap:10px;
-    margin:0 4px 14px;
-  }
+  .section-head{ display:flex; align-items:center; gap:10px; margin:0 4px 14px; }
   .section-head .bar{
     width:4px; height:22px; border-radius:4px;
     background:linear-gradient(180deg, var(--red), var(--purple));
     box-shadow:0 0 10px rgba(255,23,68,.6);
   }
-  .section-head .label{
-    font-size:13px; font-weight:600;
-    letter-spacing:5px; color:#cfd6e4;
-  }
+  .section-head .label{ font-size:13px; font-weight:600; letter-spacing:5px; color:#cfd6e4; }
 
-  /* ── Карточка концепта ────────────────────────── */
   .card{
-    border-radius:28px;
-    padding:26px 22px 24px;
+    border-radius:28px; padding:26px 22px 24px; text-align:center;
     background:
       linear-gradient(160deg, rgba(255,23,68,.07), rgba(157,75,255,.10)) padding-box,
       linear-gradient(135deg, rgba(255,23,68,.55), rgba(157,75,255,.55)) border-box;
     border:1px solid transparent;
     box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,23,68,.08);
-    text-align:center;
     animation:rise .6s ease both;
   }
-  @keyframes rise{
-    from{ opacity:0; transform:translateY(18px); }
-    to{ opacity:1; transform:none; }
-  }
+  @keyframes rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
 
-  /* ── Обложка ──────────────────────────────────── */
   .cover{
-    position:relative;
-    width:78%;
-    margin:0 auto 22px;
-    aspect-ratio:1/1;
-    border-radius:22px;
-    overflow:hidden;
+    position:relative; width:78%; margin:0 auto 22px; aspect-ratio:1/1;
+    border-radius:22px; overflow:hidden;
     background:
       radial-gradient(80% 60% at 50% 110%, rgba(255,23,68,.22), transparent 70%),
       linear-gradient(160deg, #1a0a10, #0a0e18);
@@ -83,70 +65,42 @@
   }
   .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
   .cover-art{
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    gap:6px; font-size:64px;
-    filter:drop-shadow(0 8px 18px rgba(0,0,0,.7));
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    gap:6px; font-size:64px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.7));
   }
-
-  /* Диагональный водяной знак — «это не финал» */
   .watermark{
     position:absolute; top:50%; left:50%;
     transform:translate(-50%,-50%) rotate(-22deg);
-    font-family:'Russo One', sans-serif;
-    font-size:26px; letter-spacing:6px;
-    color:rgba(255,255,255,.06);
-    white-space:nowrap; pointer-events:none;
-    text-transform:uppercase;
+    font-family:'Russo One', sans-serif; font-size:26px; letter-spacing:6px;
+    color:rgba(255,255,255,.06); white-space:nowrap; pointer-events:none; text-transform:uppercase;
   }
-
-  /* Бейдж CONCEPT */
   .badge{
-    position:absolute; top:9%; left:50%;
-    transform:translateX(-50%);
-    background:linear-gradient(180deg, #ff4d6d, #8b0000);
-    color:#fff;
-    font-family:'Russo One', sans-serif;
-    font-size:13px; letter-spacing:3px;
+    position:absolute; top:9%; left:50%; transform:translateX(-50%);
+    background:linear-gradient(180deg, #ff4d6d, #8b0000); color:#fff;
+    font-family:'Russo One', sans-serif; font-size:13px; letter-spacing:3px;
     padding:10px 24px; border-radius:999px;
     box-shadow:0 6px 20px rgba(255,23,68,.55);
-    animation:pulse 2.2s ease-in-out infinite;
-    white-space:nowrap;
+    animation:pulse 2.2s ease-in-out infinite; white-space:nowrap;
   }
-  @keyframes pulse{
-    0%,100%{ transform:translateX(-50%) scale(1); }
-    50%{ transform:translateX(-50%) scale(1.05); }
-  }
+  @keyframes pulse{ 0%,100%{ transform:translateX(-50%) scale(1); } 50%{ transform:translateX(-50%) scale(1.05); } }
 
-  /* ── Манифест (крупная подпись) ───────────────── */
   .tagline{
-    font-family:'Russo One', sans-serif;
-    font-size:clamp(20px, 5.5vw, 26px);
-    letter-spacing:1px;
-    line-height:1.3;
-    margin:0 auto 10px;
-    padding:0 6px;
+    font-family:'Russo One', sans-serif; font-size:clamp(20px, 5.5vw, 26px);
+    letter-spacing:1px; line-height:1.3; margin:0 auto 10px; padding:0 6px;
     background:linear-gradient(90deg, #ffffff 0%, var(--cyan) 50%, var(--purple) 100%);
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 14px rgba(0,229,255,.55))
-           drop-shadow(0 0 30px rgba(157,75,255,.35));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 14px rgba(0,229,255,.55)) drop-shadow(0 0 30px rgba(157,75,255,.35));
     animation:fade .8s ease .2s both, glow-pulse 2.4s ease-in-out infinite;
   }
   .tagline .accent{
     font-weight:800;
     background:linear-gradient(90deg, var(--red), var(--pink));
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
     filter:drop-shadow(0 0 12px rgba(255,23,68,.8));
   }
   .tagline .caret{
-    display:inline-block;
-    width:3px; height:1.1em;
-    background:var(--red);
-    margin-left:4px;
-    vertical-align:-3px;
-    border-radius:2px;
+    display:inline-block; width:3px; height:1.1em; background:var(--red);
+    margin-left:4px; vertical-align:-3px; border-radius:2px;
     box-shadow:0 0 12px var(--red), 0 0 24px rgba(255,23,68,.6);
     animation:blink-caret 1s steps(1) infinite;
   }
@@ -157,43 +111,59 @@
   }
   @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
 
-  /* ── Строка-основа идеи ───────────────────────── */
-  .whisper{
-    color:#6b7280;
-    font-size:13px;
-    font-style:italic;
-    letter-spacing:.5px;
-    margin-bottom:18px;
-    opacity:.8;
-  }
+  .whisper{ color:#6b7280; font-size:13px; font-style:italic; letter-spacing:.5px; margin-bottom:18px; opacity:.8; }
   .whisper b{ color:#9aa3b2; font-weight:600; font-style:normal; }
 
-  /* ── Тег КОНЦЕПТ ──────────────────────────────── */
+  /* ── ▼ ПАНЕЛЬ С НАРЕЗКОЙ ТЕКСТА ▼ ─────────────── */
+  .lyrics{
+    text-align:left; margin:0 auto 20px; padding:16px 18px;
+    border-radius:16px; background:rgba(0,0,0,.38);
+    border-left:3px solid var(--red);
+    box-shadow:inset 0 0 30px rgba(255,23,68,.07), 0 6px 20px rgba(0,0,0,.3);
+    animation:fade .8s ease .35s both;
+  }
+  .lyrics-head{
+    display:flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+    color:#cfd6e4; margin-bottom:14px;
+  }
+  .lyrics-head::after{
+    content:""; flex:1; height:1px;
+    background:linear-gradient(90deg, rgba(255,23,68,.5), transparent);
+  }
+  .ly-block{ margin-bottom:14px; }
+  .ly-block:last-child{ margin-bottom:0; }
+  .ly-tag{
+    display:inline-block; font-family:'JetBrains Mono', monospace;
+    font-size:10px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--cyan); opacity:.85; margin-bottom:6px;
+    padding:2px 8px; border:1px solid rgba(0,229,255,.25); border-radius:6px;
+  }
+  .ly-intro{
+    font-style:italic; color:#9aa3b2; font-size:15px; line-height:1.6;
+  }
+  .ly-chorus{
+    font-family:'Russo One', sans-serif; font-size:clamp(15px, 4.2vw, 18px);
+    line-height:1.45; letter-spacing:.5px; text-transform:uppercase;
+    background:linear-gradient(90deg, #fff 0%, var(--red) 55%, var(--pink) 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,23,68,.45));
+  }
+  /* ── ▲ ПАНЕЛЬ С НАРЕЗКОЙ ТЕКСТА ▲ ─────────────── */
+
   .premiere{
     display:flex; align-items:center; justify-content:center; gap:10px;
-    color:var(--red);
-    font-size:12px; font-weight:600;
-    letter-spacing:5px;
-    margin-bottom:10px;
-    text-shadow:0 0 12px rgba(255,23,68,.5);
+    color:var(--red); font-size:12px; font-weight:600; letter-spacing:5px;
+    margin-bottom:10px; text-shadow:0 0 12px rgba(255,23,68,.5);
   }
-  .premiere .dot{
-    width:6px; height:6px; border-radius:50%;
-    background:var(--red);
-    box-shadow:0 0 8px var(--red);
-    animation:blink 1.6s infinite;
-  }
+  .premiere .dot{ width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); animation:blink 1.6s infinite; }
   @keyframes blink{ 50%{ opacity:.25; } }
 
-  /* ── Название-заглушка (его ещё нет) ──────────── */
   .title{
-    font-family:'Russo One', sans-serif;
-    font-size:clamp(26px, 7vw, 36px);
-    letter-spacing:2px;
-    color:transparent;
+    font-family:'Russo One', sans-serif; font-size:clamp(26px, 7vw, 36px);
+    letter-spacing:2px; color:transparent;
     -webkit-text-stroke:1.5px rgba(255,255,255,.28);
-    margin-bottom:4px;
-    animation:flicker 3.5s infinite;
+    margin-bottom:4px; animation:flicker 3.5s infinite;
   }
   @keyframes flicker{
     0%,100%{ -webkit-text-stroke-color:rgba(255,255,255,.28); }
@@ -201,54 +171,24 @@
     50%{ -webkit-text-stroke-color:rgba(255,255,255,.12); }
     52%{ -webkit-text-stroke-color:rgba(255,23,68,.45); }
   }
-  .title-note{
-    color:#5b6472;
-    font-size:11px; letter-spacing:2px;
-    margin-bottom:10px;
-  }
+  .title-note{ color:#5b6472; font-size:11px; letter-spacing:2px; margin-bottom:10px; }
 
-  /* Жанр-подпись */
-  .genre{
-    color:var(--muted);
-    font-size:11px; letter-spacing:4px;
-    text-transform:uppercase;
-    margin-bottom:8px;
-  }
+  .genre{ color:var(--muted); font-size:11px; letter-spacing:4px; text-transform:uppercase; margin-bottom:8px; }
+  .meta{ color:var(--muted); font-size:14px; letter-spacing:3px; margin-bottom:20px; }
 
-  .meta{
-    color:var(--muted);
-    font-size:14px; letter-spacing:3px;
-    margin-bottom:20px;
-  }
-
-  /* ── Кнопка-CTA (реакция, не прослушивание) ──── */
   .listen{
     display:flex; align-items:center; justify-content:center; gap:12px;
-    width:100%; padding:17px 0;
-    border-radius:18px;
+    width:100%; padding:17px 0; border-radius:18px;
     background:linear-gradient(90deg, var(--red), #6d2bff 60%, var(--purple));
-    color:#fff;
-    font-family:'Russo One', sans-serif;
-    font-size:15px; letter-spacing:2px;
-    text-decoration:none;
-    box-shadow:0 10px 30px rgba(255,23,68,.3);
+    color:#fff; font-family:'Russo One', sans-serif; font-size:15px; letter-spacing:2px;
+    text-decoration:none; box-shadow:0 10px 30px rgba(255,23,68,.3);
     transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .listen:hover{
-    transform:translateY(-2px);
-    filter:brightness(1.1);
-    box-shadow:0 14px 36px rgba(157,75,255,.45);
-  }
+  .listen:hover{ transform:translateY(-2px); filter:brightness(1.1); box-shadow:0 14px 36px rgba(157,75,255,.45); }
   .listen:active{ transform:translateY(0) scale(.98); }
   .listen .play{ font-size:16px; }
 
-  /* Подсказка-вовлечение под кнопкой */
-  .cta-hint{
-    color:#7a8494;
-    font-size:12px;
-    line-height:1.5;
-    margin-top:12px;
-  }
+  .cta-hint{ color:#7a8494; font-size:12px; line-height:1.5; margin-top:12px; }
   .cta-hint span{ color:var(--cyan); font-weight:600; }
 </style>
 </head>
@@ -263,7 +203,6 @@
 
   <article class="card">
 
-    <!-- ОБЛОЖКА: вставь свой файл -->
     <div class="cover">
       <!-- <img src="toys-dark.png" alt="Концепт — обложка"> -->
       <div class="cover-art">🧸🌙</div>
@@ -271,30 +210,39 @@
       <span class="badge">CONCEPT</span>
     </div>
 
-    <!-- ▼ Манифест-хук ▼ -->
     <p class="tagline">
       Эта колыбельная <span class="accent">не для детей</span><span class="caret"></span>
     </p>
     <p class="whisper">Основа: <b>«Спят усталые игрушки»</b> … но не все.</p>
-    <!-- ▲ Манифест-хук ▲ -->
+
+    <!-- ▼ НАРЕЗКА ТЕКСТА ▼ -->
+    <div class="lyrics">
+      <div class="lyrics-head">🎤 Нарезка текста</div>
+
+      <div class="ly-block">
+        <span class="ly-tag">[intro]</span>
+        <p class="ly-intro">Ночь пришла... Гаснет свет...<br>Спите, дети... Тьма идёт...</p>
+      </div>
+
+      <div class="ly-block">
+        <span class="ly-tag">[chorus]</span>
+        <p class="ly-chorus">Замирает плюш! Замирает дух!<br>Мы выключаемся. Но мы ещё здесь!</p>
+      </div>
+    </div>
+    <!-- ▲ НАРЕЗКА ТЕКСТА ▲ -->
 
     <div class="premiere"><span class="dot"></span>★&nbsp; КОНЦЕПТ</div>
 
-    <!-- ▼ Название ещё не выбрано ▼ -->
-    <h1 class="title">??? </h1>
+    <h1 class="title">???</h1>
     <p class="title-note">рабочее название ещё не выбрано</p>
-    <!-- ▲ Название ещё не выбрано ▲ -->
 
     <p class="genre">Dark Lullaby · Industrial · Horror</p>
-
     <p class="meta">EVGENII AI · в разработке</p>
 
-    <!-- ▼ CTA на реакцию ▼ -->
     <a class="listen" href="https://nariksan.github.io/evgenii-music/">
       <span class="play">🔥</span> ХОЧУ ЭТОТ ТРЕК
     </a>
     <p class="cta-hint">Зашла идея? Ставь <span>«+»</span> в комментах —<br>чем больше «плюсов», тем быстрее выложу трек 🐟</p>
-    <!-- ▲ CTA на реакцию ▲ -->
 
   </article>
 
