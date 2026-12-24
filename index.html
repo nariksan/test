@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EVGENII AI — Спят усталые игрушки (Dark Version)</title>
+<title>EVGENII AI — Концепт: взрослая колыбельная</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
     letter-spacing:5px; color:#cfd6e4;
   }
 
-  /* ── Карточка релиза ──────────────────────────── */
+  /* ── Карточка концепта ────────────────────────── */
   .card{
     border-radius:28px;
     padding:26px 22px 24px;
@@ -89,7 +89,18 @@
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.7));
   }
 
-  /* Бейдж DARK VERSION */
+  /* Диагональный водяной знак — «это не финал» */
+  .watermark{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) rotate(-22deg);
+    font-family:'Russo One', sans-serif;
+    font-size:26px; letter-spacing:6px;
+    color:rgba(255,255,255,.06);
+    white-space:nowrap; pointer-events:none;
+    text-transform:uppercase;
+  }
+
+  /* Бейдж CONCEPT */
   .badge{
     position:absolute; top:9%; left:50%;
     transform:translateX(-50%);
@@ -146,17 +157,18 @@
   }
   @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
 
-  /* ── Вторая строка-шёпот ──────────────────────── */
+  /* ── Строка-основа идеи ───────────────────────── */
   .whisper{
     color:#6b7280;
     font-size:13px;
     font-style:italic;
-    letter-spacing:1px;
+    letter-spacing:.5px;
     margin-bottom:18px;
-    opacity:.75;
+    opacity:.8;
   }
+  .whisper b{ color:#9aa3b2; font-weight:600; font-style:normal; }
 
-  /* ── Тег ПРЕМЬЕРА ─────────────────────────────── */
+  /* ── Тег КОНЦЕПТ ──────────────────────────────── */
   .premiere{
     display:flex; align-items:center; justify-content:center; gap:10px;
     color:var(--red);
@@ -173,15 +185,26 @@
   }
   @keyframes blink{ 50%{ opacity:.25; } }
 
-  /* ── Название трека ───────────────────────────── */
+  /* ── Название-заглушка (его ещё нет) ──────────── */
   .title{
     font-family:'Russo One', sans-serif;
     font-size:clamp(26px, 7vw, 36px);
-    letter-spacing:1px;
-    background:linear-gradient(90deg, #ffffff 0%, var(--red) 45%, var(--purple) 100%);
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent;
-    margin-bottom:6px;
+    letter-spacing:2px;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(255,255,255,.28);
+    margin-bottom:4px;
+    animation:flicker 3.5s infinite;
+  }
+  @keyframes flicker{
+    0%,100%{ -webkit-text-stroke-color:rgba(255,255,255,.28); }
+    48%{ -webkit-text-stroke-color:rgba(255,23,68,.45); }
+    50%{ -webkit-text-stroke-color:rgba(255,255,255,.12); }
+    52%{ -webkit-text-stroke-color:rgba(255,23,68,.45); }
+  }
+  .title-note{
+    color:#5b6472;
+    font-size:11px; letter-spacing:2px;
+    margin-bottom:10px;
   }
 
   /* Жанр-подпись */
@@ -194,11 +217,11 @@
 
   .meta{
     color:var(--muted);
-    font-size:15px; letter-spacing:3px;
+    font-size:14px; letter-spacing:3px;
     margin-bottom:20px;
   }
 
-  /* ── Кнопка ───────────────────────────────────── */
+  /* ── Кнопка-CTA (реакция, не прослушивание) ──── */
   .listen{
     display:flex; align-items:center; justify-content:center; gap:12px;
     width:100%; padding:17px 0;
@@ -206,7 +229,7 @@
     background:linear-gradient(90deg, var(--red), #6d2bff 60%, var(--purple));
     color:#fff;
     font-family:'Russo One', sans-serif;
-    font-size:16px; letter-spacing:3px;
+    font-size:15px; letter-spacing:2px;
     text-decoration:none;
     box-shadow:0 10px 30px rgba(255,23,68,.3);
     transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
@@ -217,7 +240,16 @@
     box-shadow:0 14px 36px rgba(157,75,255,.45);
   }
   .listen:active{ transform:translateY(0) scale(.98); }
-  .listen .play{ font-size:14px; }
+  .listen .play{ font-size:16px; }
+
+  /* Подсказка-вовлечение под кнопкой */
+  .cta-hint{
+    color:#7a8494;
+    font-size:12px;
+    line-height:1.5;
+    margin-top:12px;
+  }
+  .cta-hint span{ color:var(--cyan); font-weight:600; }
 </style>
 </head>
 <body>
@@ -226,37 +258,43 @@
 
   <div class="section-head">
     <span class="bar"></span>
-    <span class="label">✨ НОВЫЙ РЕЛИЗ</span>
+    <span class="label">💡 ИДЕЯ РЕЛИЗА</span>
   </div>
 
   <article class="card">
 
     <!-- ОБЛОЖКА: вставь свой файл -->
     <div class="cover">
-      <!-- <img src="toys-dark.png" alt="Спят усталые игрушки — обложка"> -->
+      <!-- <img src="toys-dark.png" alt="Концепт — обложка"> -->
       <div class="cover-art">🧸🌙</div>
-      <span class="badge">DARK VERSION</span>
+      <div class="watermark">идея · не финал</div>
+      <span class="badge">CONCEPT</span>
     </div>
 
-    <!-- ▼ Манифест ▼ -->
+    <!-- ▼ Манифест-хук ▼ -->
     <p class="tagline">
       Эта колыбельная <span class="accent">не для детей</span><span class="caret"></span>
     </p>
-    <p class="whisper">Спят усталые игрушки… но не все.</p>
-    <!-- ▲ Манифест ▲ -->
+    <p class="whisper">Основа: <b>«Спят усталые игрушки»</b> … но не все.</p>
+    <!-- ▲ Манифест-хук ▲ -->
 
-    <div class="premiere"><span class="dot"></span>★&nbsp; ПРЕМЬЕРА</div>
+    <div class="premiere"><span class="dot"></span>★&nbsp; КОНЦЕПТ</div>
 
-    <h1 class="title">Спят усталые игрушки</h1>
+    <!-- ▼ Название ещё не выбрано ▼ -->
+    <h1 class="title">??? </h1>
+    <p class="title-note">рабочее название ещё не выбрано</p>
+    <!-- ▲ Название ещё не выбрано ▲ -->
 
     <p class="genre">Dark Lullaby · Industrial · Horror</p>
 
-    <!-- Поменяй тайминг на реальный -->
-    <p class="meta">EVGENII AI · 3:14</p>
+    <p class="meta">EVGENII AI · в разработке</p>
 
+    <!-- ▼ CTA на реакцию ▼ -->
     <a class="listen" href="https://nariksan.github.io/evgenii-music/">
-      <span class="play">▶</span> СЛУШАТЬ СЕЙЧАС
+      <span class="play">🔥</span> ХОЧУ ЭТОТ ТРЕК
     </a>
+    <p class="cta-hint">Зашла идея? Ставь <span>«+»</span> в комментах —<br>чем больше «плюсов», тем быстрее выложу трек 🐟</p>
+    <!-- ▲ CTA на реакцию ▲ -->
 
   </article>
 
