@@ -907,8 +907,9 @@ document.getElementById('discussionInput').addEventListener('keydown',function(e
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var msg='📩 <b>С РАДИО</b>\n👤 '+fd.get('name')+'\n📞 '+(fd.get('contact')||'—')+'\n💬 '+fd.get('message');fetch('https://api.telegram.org/bot'+TBT+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TCI,text:msg,parse_mode:'HTML'})}).then(function(r){return r.json();}).then(function(d){if(d.ok){document.getElementById('formStatus').textContent='✅ Отправлено!';document.getElementById('contactForm').reset();}else throw new Error();}).catch(function(){document.getElementById('formStatus').textContent='❌ Ошибка (нужен VPN?)';});});
 
 function showAdminLogin(){navigateTo('adminPage');document.getElementById('adminLoginSection').style.display='block';document.getElementById('adminDashboard').classList.remove('a');}
-function showAdminSubView(v){['adminDashboard','adminAirView','adminAdsView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.remove('a');});var t=document.getElementById(v);if(t)t.classList.add('a');if(v==='adminAir
-function showAdminSubView(v){
+function showAdminSubView(v){['adminDashboard','adminAirView','adminAdsView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.remove('a');});var t=document.getElementById(v);if(t)t.classList.add('a');
+
+         function showAdminSubView(v){
   ['adminDashboard','adminAirView','adminAdsView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x){
     var el=document.getElementById(x);if(el)el.classList.remove('a');
   });
@@ -938,7 +939,6 @@ function adminLogin(){
 function escapeHtml(t){if(!t)return'';var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 function getGreeting(h){if(h>=5&&h<12)return'ДОБРОЕ УТРО';if(h>=12&&h<17)return'ДОБРЫЙ ДЕНЬ';if(h>=17&&h<22)return'ДОБРЫЙ ВЕЧЕР';return'ДОБРОЙ НОЧИ';}
 function getLoginGreeting(h){if(h>=5&&h<12)return'Доброе утро';if(h>=12&&h<17)return'Добрый день';if(h>=17&&h<22)return'Добрый вечер';return'Доброй ночи';}
-
 function navigateTo(p){
   var cur=document.querySelector('.page.active');
   if(cur)cur.classList.remove('active');
@@ -995,3 +995,4 @@ airTick();
 </script>
 </body>
 </html>
+                    
