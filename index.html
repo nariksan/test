@@ -2,89 +2,172 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>EVGENII AI Projects</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;600&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
   body {
-    width: 414px;
-    height: 896px;
-    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-    color: #f0e6d2;
-    padding: 32px 24px;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    height: 100dvh; /* Динамическая высота для мобильных */
+    max-width: 414px; /* Логическая ширина iPhone 11 */
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+    overflow: hidden; /* Гарантирует отсутствие скролла */
   }
-  .top {
+
+  .header {
     text-align: center;
-    font-size: 22px;
-    letter-spacing: 4px;
-    color: #d4af7a;
-    opacity: 0.7;
+    padding: 12px 0;
+    flex-shrink: 0;
   }
-  .content {
-    font-size: 13px;
-    line-height: 1.45;
-    text-align: left;
+  
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
   }
-  .content p {
-    margin-bottom: 9px;
-  }
-  .highlight {
-    color: #e8c39e;
-    font-weight: 500;
-  }
-  .heart {
-    color: #e8c39e;
-  }
-  .bottom {
-    text-align: center;
-    font-size: 12px;
-    color: #a89070;
+  
+  .logo span { color: #00f0ff; }
+
+  .slogan {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 4px;
     font-style: italic;
-    line-height: 1.4;
   }
-  .divider {
+
+  .cards-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title.ai { color: #00f0ff; }
+  .card-title.radio { color: #ff3366; }
+
+  .info-row {
+    display: flex;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .info-label {
+    font-weight: 600;
+    min-width: 42px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .info-label.what { color: #ffd700; }
+  .info-label.why { color: #ff9900; }
+  .info-label.whyfor { color: #00ff99; }
+
+  .info-text { color: #ccc; }
+
+  .footer {
     text-align: center;
-    color: #d4af7a;
-    opacity: 0.5;
-    margin: 6px 0;
-    letter-spacing: 8px;
+    padding: 12px 0;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    color: #555;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+  }
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ff3366;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
   }
 </style>
 </head>
 <body>
-  <div class="top">✦ ✦ ✦</div>
-  
-  <div class="content">
-    <p>Конец декабря — странное время. Вроде бы привычные хлопоты: ёлка, подарки, суета. А внутри — <span class="highlight">тихая ревизия</span>. Оглядываешься назад и пытаешься понять: что этот год тебе подарил, а что забрал.</p>
-    
-    <p>У меня в этом году всё было по-взрослому. Сын — ему четыре — уже не малыш. Он рассуждает, спорит, задаёт вопросы, на которые я сам не всегда знаю ответ. Я смотрел на него и думал: «Всё. Мы — семья. Дальше — работа, развитие, путешествия».</p>
-    
-    <p>Я чётко расставил приоритеты. Знал, куда иду.</p>
-    
-    <p>А потом пришёл конец декабря. И всё перевернул.</p>
-    
-    <p>На столе — маленькая пластиковая штука. <span class="highlight">Две полоски</span>. И я понимаю: все мои планы на следующий год только что тихо улыбнулись и сказали: «Погоди, брат. Есть вещи поважнее».</p>
-    
-    <p>Снова.</p>
-    
-    <p>Только сейчас это не шок. Будто жизнь взяла мой список приоритетов, перевернула страницу и написала новую — свою. Без моих правок.</p>
-    
-    <p>Скоро наш шумный парень станет старшим братом. А я... я снова стану тем, кто учится с нуля. Только теперь — мудрее.</p>
-    
-    <p>Впервые за долгое время мне не страшно. Потому что конец года принёс не итоги. Он принёс <span class="highlight">смысл</span> <span class="heart">🤍</span></p>
+
+  <div class="header">
+    <div class="logo">EVGENII <span>AI</span></div>
+    <div class="slogan">«Где заканчиваюсь я — начинается ИИ»</div>
   </div>
 
-  <div class="divider">— — —</div>
-  
-  <div class="bottom">
-    А что ваш год принёс вам<br>
-    в последние недели?<br>
-    То, чего вы не планировали,<br>
-    но что оказалось важнее всех планов?
+  <div class="cards-container">
+    <!-- Карточка 1 -->
+    <div class="card">
+      <div class="card-title ai">🎵 EVGENII AI</div>
+      <div class="info-row">
+        <div class="info-label what">Что:</div>
+        <div class="info-text">Экспериментальный музыкальный проект на стыке человеческих эмоций и ИИ.</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label why">Почему:</div>
+        <div class="info-text">Чистый ИИ часто бездушен, а человеку не всегда хватает технических ресурсов для реализации идей.</div>
+      </div>
+      <div class="info-row" style="margin-bottom: 0;">
+        <div class="info-label whyfor">Зачем:</div>
+        <div class="info-text">Дать новый инструмент соавторства: идея и текст — за человеком, аранжировка и вокал генерируются ИИ под его контролем.</div>
+      </div>
+    </div>
+
+    <!-- Карточка 2 -->
+    <div class="card">
+      <div class="card-title radio"><span class="live-dot"></span>EVGENII AI RADIO</div>
+      <div class="info-row">
+        <div class="info-label what">Что:</div>
+        <div class="info-text">Экспериментальное интернет-радио нового поколения, вещающее 24/7.</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label why">Почему:</div>
+        <div class="info-text">Нужен непрерывный, живой поток уникального контента с возможностью интерактива со слушателями.</div>
+      </div>
+      <div class="info-row" style="margin-bottom: 0;">
+        <div class="info-label whyfor">Зачем:</div>
+        <div class="info-text">Вещать музыку, рождённую в соавторстве с ИИ, с умной ротацией треков, джинглов и живым чатом.</div>
+      </div>
+    </div>
   </div>
+
+  <div class="footer">
+    Некоммерческий творческий проект · 2027
+  </div>
+
 </body>
 </html>
